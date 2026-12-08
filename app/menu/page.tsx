@@ -37,11 +37,13 @@ export default function MenuPage() {
       <h2 className="font-serif text-2xl md:text-3xl text-center mt-16 mb-16">
         Precios por porciones
       </h2>
-      <ul className='max-w-md mx-auto bg-white rounded-2xl shadow-sm divide-y divide-blush'>
+      <ul className="max-w-md mx-auto bg-white rounded-2xl shadow-sm divide-y divide-blush">
         {priceTiers.map((tier) => (
-          <li className='flex justify-between px-6 py-4' key={tier.portions}>
+          <li className="flex justify-between px-6 py-4" key={tier.portions}>
             <span>{tier.portions} porciones</span>
-            <span className='font-semibold text-berry'>{formatPrice(tier.price)}</span>
+            <span className="font-semibold text-berry">
+              {formatPrice(tier.price)}
+            </span>
           </li>
         ))}
       </ul>
