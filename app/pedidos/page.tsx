@@ -64,7 +64,13 @@ export default function PedidosPage() {
             rows={4}
           ></Textarea>
         </div>
-        <Button type='submit' className= "w-full bg-berry text-cream hover:bg-berry/80">Enviar pedido</Button>
+        <Button
+          type="submit"
+          className="w-full bg-berry text-cream hover:bg-berry/80"
+          disabled
+        >
+          Enviar pedido (Próximamente)
+        </Button>
       </form>
     </section>
   );
