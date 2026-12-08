@@ -1,5 +1,5 @@
-import { menuItems } from '@/lib/menu';
 import Image from 'next/image';
+import { menuItems, formatPrice, priceTiers } from '@/lib/menu';
 
 export default function MenuPage() {
   return (
@@ -21,6 +21,11 @@ export default function MenuPage() {
             <div className="p-4">
               <h2 className="font-serif text-xl mb-2">{item.name}</h2>
               <p className="text-sm">{item.description}</p>
+              {item.category === 'torta' && (
+                <p className="mt-3 font-semibold text-berry">
+                  Desde {formatPrice(priceTiers[0].price)}
+                </p>
+              )}
             </div>
           </article>
         ))}
