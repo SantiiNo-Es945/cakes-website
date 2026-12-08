@@ -4,6 +4,7 @@ import { menuItems } from '@/lib/menu';
 import { priceTiers } from '@/lib/menu';
 import { formatPrice } from '@/lib/menu';
 import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
 
 export default function PedidosPage() {
   return (
@@ -63,6 +64,7 @@ export default function PedidosPage() {
             rows={4}
           ></Textarea>
         </div>
+        <Button type='submit' className= "w-full bg-berry text-cream hover:bg-berry/80">Enviar pedido</Button>
       </form>
     </section>
   );
