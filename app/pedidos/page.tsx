@@ -1,5 +1,8 @@
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { menuItems } from '@/lib/menu';
+import { priceTiers } from '@/lib/menu';
+import { formatPrice } from '@/lib/menu';
 
 export default function PedidosPage() {
   return (
@@ -15,6 +18,28 @@ export default function PedidosPage() {
         <div className="space-y-2">
           <Label htmlFor="telefono">Teléfono/WhatsApp</Label>
           <Input id="telefono" name="telefono" type="tel" autoComplete="tel" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="producto">Producto</Label>
+          <select name="producto" id="producto" className='h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-base md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'>
+            <option value="">Elige un producto</option>
+            {menuItems.map((item) => (
+              <option value={item.id} key={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="porciones">Porciones</Label>
+          <select name="porciones" id="porciones" className='h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-base md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'>
+            <option value="">Elige el tamaño</option>
+            {priceTiers.map((tier) => (
+              <option value={tier.portions} key={tier.portions}>
+                {tier.portions} porciones - {formatPrice(tier.price)}
+              </option>
+            ))}
+          </select>
         </div>
       </form>
     </section>
