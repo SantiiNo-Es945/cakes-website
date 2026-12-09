@@ -5,6 +5,7 @@ import { priceTiers } from '@/lib/menu';
 import { formatPrice } from '@/lib/menu';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
+import { createOrder } from './actions';
 
 export default function PedidosPage() {
   return (
@@ -12,7 +13,7 @@ export default function PedidosPage() {
       <h1 className="font-serif text-3xl md:text-4xl text-center mb-8">
         Haz tu pedido
       </h1>
-      <form className="max-w-md mx-auto space-y-4">
+      <form className="max-w-md mx-auto space-y-4" action ={createOrder}>
         <div className="space-y-2">
           <Label htmlFor="nombre">Nombre</Label>
           <Input id="nombre" name="nombre" type="text" autoComplete="name" />
@@ -67,7 +68,7 @@ export default function PedidosPage() {
         <Button
           type="submit"
           className="w-full bg-berry text-cream hover:bg-berry/80"
-          disabled
+          
         >
           Enviar pedido (Próximamente)
         </Button>
