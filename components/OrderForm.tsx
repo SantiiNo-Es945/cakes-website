@@ -19,14 +19,26 @@ export default function OrderFrom() {
         {state.errors?.nombre && (
           <p className="text-sm text-red-600">{state.errors.nombre[0]}</p>
         )}
-        <Input id="nombre" name="nombre" type="text" autoComplete="name" />
+        <Input
+          id="nombre"
+          name="nombre"
+          type="text"
+          autoComplete="name"
+          defaultValue={state.values?.nombre}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="telefono">Teléfono/WhatsApp</Label>
         {state.errors?.telefono && (
           <p className="text-sm text-red-600">{state.errors.telefono[0]}</p>
         )}
-        <Input id="telefono" name="telefono" type="tel" autoComplete="tel" />
+        <Input
+          id="telefono"
+          name="telefono"
+          type="tel"
+          autoComplete="tel"
+          defaultValue={state.values?.telefono}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="producto">Producto</Label>
@@ -34,9 +46,11 @@ export default function OrderFrom() {
           <p className="text-sm text-red-600">{state.errors.producto[0]}</p>
         )}
         <select
+        key={state.values?.producto}
           name="producto"
           id="producto"
           className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-base md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          defaultValue={state.values?.producto}
         >
           <option value="">Elige un producto</option>
           {menuItems.map((item) => (
@@ -52,9 +66,11 @@ export default function OrderFrom() {
           <p className="text-sm text-red-600">{state.errors.porciones[0]}</p>
         )}
         <select
+          key={state.values?.porciones}
           name="porciones"
           id="porciones"
           className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-base md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          defaultValue={state.values?.porciones}
         >
           <option value="">Elige el tamaño</option>
           {priceTiers.map((tier) => (
@@ -69,7 +85,12 @@ export default function OrderFrom() {
         {state.errors?.fecha && (
           <p className="text-sm text-red-600">{state.errors.fecha[0]}</p>
         )}
-        <Input id="fecha" name="fecha" type="date" />
+        <Input
+          id="fecha"
+          name="fecha"
+          type="date"
+          defaultValue={state.values?.fecha}
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="mensaje">Mensaje</Label>
@@ -78,8 +99,15 @@ export default function OrderFrom() {
           name="mensaje"
           placeholder="Cuéntanos el sabor, el diseño o la ocasión…"
           rows={4}
+          defaultValue={state.values?.mensaje}
         ></Textarea>
       </div>
+      {state.success === true && (
+        <p className="rounded-lg bg-blush p-4 text-center">
+          ¡Gracias! Recibimos tu pedido y te contactaremos pronto por
+          WhatsApp.{' '}
+        </p>
+      )}
       <Button
         type="submit"
         className="w-full bg-berry text-cream hover:bg-berry/80"

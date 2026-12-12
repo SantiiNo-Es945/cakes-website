@@ -6,6 +6,7 @@ import { z } from 'zod';
 export type OrderState = {
   errors?: Record<string, string[] | undefined>;
   success?: boolean;
+  values?: Record<string, string>;
 };
 
 export async function createOrder(
@@ -16,10 +17,12 @@ export async function createOrder(
   const result = orderSchema.safeParse(data);
 
   if (!result.success) {
-    return { errors: z.flattenError(result.error).fieldErrors };
+    return {
+      errors: z.flattenError(result.error).fieldErrors,
+      values: data as Record<string, string>,
+    };
   }
 
   console.log('Pedido válido:', result.data);
   return { success: true };
 }
-
