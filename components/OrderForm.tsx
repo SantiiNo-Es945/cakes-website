@@ -46,7 +46,7 @@ export default function OrderFrom() {
           <p className="text-sm text-red-600">{state.errors.producto[0]}</p>
         )}
         <select
-        key={state.values?.producto}
+          key={state.values?.producto}
           name="producto"
           id="producto"
           className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 py-1 text-base md:text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
