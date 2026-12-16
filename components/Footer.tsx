@@ -1,4 +1,7 @@
 'use cache';
+
+import { WHATSAPP_NUMBER } from '@/lib/contact';
+
 export default async function Footer() {
   const currentYear = new Date().getFullYear();
   return (
@@ -20,7 +23,7 @@ export default async function Footer() {
           </a>
           <a
             className="underline-offset-4 hover:underline"
-            href="#"
+            href={`https://wa.me/${573002093507}`}
             target="_blank"
             rel="noopener noreferrer"
           >
