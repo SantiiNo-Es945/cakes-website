@@ -108,10 +108,13 @@ export default function OrderFrom() {
           WhatsApp.{' '}
         </p>
       )}
+      {state.errors?.form && (
+        <p className="text-sm text-red-600">{state.errors.form[0]}</p>
+      )}
       <Button
         type="submit"
         className="w-full bg-berry text-cream hover:bg-berry/80"
-        disabled={false}
+        disabled={isPending}
       >
         {isPending ? 'Enviando...' : 'Enviar pedido (Próximamente)'}
       </Button>

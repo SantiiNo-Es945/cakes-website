@@ -26,7 +26,20 @@ export async function createOrder(
 
   const { nombre, telefono, producto, porciones, fecha, mensaje } = result.data;
 
-  await sql` INSERT INTO orders (nombre, telefono, producto, porciones, fecha, mensaje)
+  try {
+    await sql` INSERT INTO orders (nombre, telefono, producto, porciones, fecha, mensaje)
   VALUES (${nombre}, ${telefono}, ${producto}, ${porciones}, ${fecha}, ${mensaje})`;
+  } catch (error) {
+    console.error('Error saving order:', error);
+    return {
+      errors: {
+        form: [
+          'No pudimos guardar tu pedido. Intenta de nuevo o escríbenos por WhatsApp.',
+        ],
+      },
+      values: data as Record<string, string>,
+    };
+  }
+
   return { success: true };
 }
