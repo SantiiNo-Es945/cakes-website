@@ -2,6 +2,7 @@
 
 import { orderSchema } from '@/lib/order-schema';
 import { z } from 'zod';
+import { sql } from '@/lib/db';
 
 export type OrderState = {
   errors?: Record<string, string[] | undefined>;
@@ -23,6 +24,9 @@ export async function createOrder(
     };
   }
 
-  console.log('Pedido válido:', result.data);
+  const { nombre, telefono, producto, porciones, fecha, mensaje } = result.data;
+
+  await sql` INSERT INTO orders (nombre, telefono, producto, porciones, fecha, mensaje)
+  VALUES (${nombre}, ${telefono}, ${producto}, ${porciones}, ${fecha}, ${mensaje})`;
   return { success: true };
 }
