@@ -103,10 +103,20 @@ export default function OrderFrom() {
         ></Textarea>
       </div>
       {state.success === true && (
-        <p className="rounded-lg bg-blush p-4 text-center">
-          ¡Gracias! Recibimos tu pedido y te contactaremos pronto por
-          WhatsApp.{' '}
-        </p>
+        <div>
+          <p className="rounded-lg bg-blush p-4 text-center">
+            ¡Gracias! Recibimos tu pedido y te contactaremos pronto por WhatsApp
+            y confirmarlo.
+            <a
+              href={state.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 block rounded-lg bg-berry text-cream hover:bg-berry/80 px-6 py-2.5"
+            >
+              Confirmar por WhatsApp
+            </a>
+          </p>
+        </div>
       )}
       {state.errors?.form && (
         <p className="text-sm text-red-600">{state.errors.form[0]}</p>

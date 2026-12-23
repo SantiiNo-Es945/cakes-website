@@ -3,11 +3,13 @@
 import { orderSchema } from '@/lib/order-schema';
 import { z } from 'zod';
 import { sql } from '@/lib/db';
+import { WHATSAPP_NUMBER } from '@/lib/contact';
 
 export type OrderState = {
   errors?: Record<string, string[] | undefined>;
   success?: boolean;
   values?: Record<string, string>;
+  whatsappUrl?: string;
 };
 
 export async function createOrder(
@@ -41,5 +43,16 @@ export async function createOrder(
     };
   }
 
-  return { success: true };
+  const message =
+    `¡Hola Kusy Kay! Quiero hacer un pedido:\n` +
+    `Nombre: ${nombre}\n` +
+    `Producto: ${producto}\n` +
+    `Porciones: ${porciones}\n` +
+    `Fecha: ${fecha}\n` +
+    `Mensaje: ${mensaje}`;
+
+  return {
+    success: true,
+    whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+  };
 }
