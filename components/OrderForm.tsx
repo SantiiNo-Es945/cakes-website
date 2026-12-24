@@ -126,7 +126,7 @@ export default function OrderFrom() {
         className="w-full bg-berry text-cream hover:bg-berry/80"
         disabled={isPending}
       >
-        {isPending ? 'Enviando...' : 'Enviar pedido (Próximamente)'}
+        {isPending ? 'Enviando...' : 'Enviar pedido'}
       </Button>
     </form>
   );

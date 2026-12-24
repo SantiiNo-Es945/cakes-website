@@ -23,7 +23,7 @@ export default async function Footer() {
           </a>
           <a
             className="underline-offset-4 hover:underline"
-            href={`https://wa.me/${573002093507}`}
+            href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
             rel="noopener noreferrer"
           >
