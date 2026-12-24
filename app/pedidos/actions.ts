@@ -4,6 +4,7 @@ import { orderSchema } from '@/lib/order-schema';
 import { z } from 'zod';
 import { sql } from '@/lib/db';
 import { WHATSAPP_NUMBER } from '@/lib/contact';
+import { menuItems } from '@/lib/menu';
 
 export type OrderState = {
   errors?: Record<string, string[] | undefined>;
@@ -43,10 +44,12 @@ export async function createOrder(
     };
   }
 
+  const productName = menuItems.find((item) => item.id === producto)?.name ?? producto;
+
   const message =
     `¡Hola Kusy Kay! Quiero hacer un pedido:\n` +
     `Nombre: ${nombre}\n` +
-    `Producto: ${producto}\n` +
+    `Producto: ${productName}\n` +
     `Porciones: ${porciones}\n` +
     `Fecha: ${fecha}\n` +
     `Mensaje: ${mensaje}`;
