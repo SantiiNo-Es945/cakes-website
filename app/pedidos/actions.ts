@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { sql } from '@/lib/db';
 import { WHATSAPP_NUMBER } from '@/lib/contact';
 import { menuItems } from '@/lib/menu';
+import { sendOrderEmail } from '@/lib/email';
 
 export type OrderState = {
   errors?: Record<string, string[] | undefined>;
@@ -44,7 +45,8 @@ export async function createOrder(
     };
   }
 
-  const productName = menuItems.find((item) => item.id === producto)?.name ?? producto;
+  const productName =
+    menuItems.find((item) => item.id === producto)?.name ?? producto;
 
   const message =
     `¡Hola Kusy Kay! Quiero hacer un pedido:\n` +
@@ -53,6 +55,11 @@ export async function createOrder(
     `Porciones: ${porciones}\n` +
     `Fecha: ${fecha}\n` +
     `Mensaje: ${mensaje}`;
+
+  await sendOrderEmail(
+    `Nuevo pedido: ${productName} para ${fecha}`,
+    `${message}\nTeléfono: ${telefono}`,
+  );
 
   return {
     success: true,
