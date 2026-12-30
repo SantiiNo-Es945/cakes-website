@@ -24,11 +24,11 @@ export default function Home() {
       </Link>
       <Image
         src="/images/home-hero.jpg"
-        alt="Torta de tres leches decorada con flores"
+        alt="Torta decorada con cerezas"
         width={800}
         height={1000}
         priority
-        className='mt-10 w-full max-w-md rounded-2xl object-cover'
+        className="mt-10 w-full max-w-md rounded-2xl object-cover"
       />
     </section>
   );
