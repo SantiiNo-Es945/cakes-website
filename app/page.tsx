@@ -3,12 +3,16 @@ import Link from 'next/link';
 export default function Home() {
   return (
     <section className="flex flex-col items-center text-center gap-4 px-6 py-20 md:py-28">
-      <h1 className="font-serif text-3xl md:text-5xl max-w-md">
-        Tortas y postres artesanales en Bogotá
+      <p className="uppercase tracking-widest text-xs text-berry">
+        Tortas y postres · Bogotá
+      </p>
+      <h1 className="font-script text-5xl md:text-7xl text-berry">
+        Hecho con amor
       </h1>
 
-      <p className="font-nonito text-base md:text-lg max-w-md">
-        Hacemos pedidos personalizados para ocasiones especiales
+      <p className="text-base md:text-lg max-w-md">
+        Tortas y postres artesanales, hechos a mano para tus ocasiones
+        especiales.
       </p>
 
       <Link
