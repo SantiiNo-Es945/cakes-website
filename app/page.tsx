@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -21,6 +22,14 @@ export default function Home() {
       >
         Ver menú
       </Link>
+      <Image
+        src="/images/home-hero.jpg"
+        alt="Torta de tres leches decorada con flores"
+        width={800}
+        height={1000}
+        priority
+        className='mt-10 w-full max-w-md rounded-2xl object-cover'
+      />
     </section>
   );
 }
