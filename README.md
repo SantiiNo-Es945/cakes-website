@@ -8,6 +8,7 @@ Built for a real client cake business.
 **Live site:** https://kusy-kay.vercel.app
 
 ## Tech stack
+
 - Next.js (App Router) + TypeScript
 - Tailwind CSS + shadcn/ui
 - Zod (validation)
@@ -16,9 +17,11 @@ Built for a real client cake business.
 - Vercel (hosting)
 
 ## Features
+
 - Mobile-first menu with prices by portion
 - Order form with validation on the client and the server
 - Orders saved to a database, with WhatsApp and email notifications
 
 ## Status
+
 🚧 In progress: home page redesign and final polish.
